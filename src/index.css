@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant small {
+  @media (max-width: 820px), (max-aspect-ratio: 1/1) {
+    @slot;
+  }
+}
+
+@custom-variant dark-theme (:root[data-dark="1"] &);
+
+@font-face {
+  font-family: 'SG';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@property --bgA { syntax: '<color>'; inherits: true; initial-value: #EC8961; }
+@property --bgB { syntax: '<color>'; inherits: true; initial-value: #FBCDAA; }
+@property --bgDeep { syntax: '<color>'; inherits: true; initial-value: #CD5C34; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #FFE2C8; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #2A1A14; }
+@property --sub { syntax: '<color>'; inherits: true; initial-value: #5A3426; }
+@property --esp { syntax: '<color>'; inherits: true; initial-value: #3A1D0E; }
+@property --gold { syntax: '<color>'; inherits: true; initial-value: #F6A35C; }
+@property --burnt { syntax: '<color>'; inherits: true; initial-value: #C2461A; }
+@property --tip { syntax: '<color>'; inherits: true; initial-value: #FF8A3C; }
+@property --pale { syntax: '<color>'; inherits: true; initial-value: #FCE4D4; }
+@property --sh { syntax: '<color>'; inherits: true; initial-value: #78280E; }
+@property --disc { syntax: '<color>'; inherits: true; initial-value: #F4E9E2; }
+@property --keyInk { syntax: '<color>'; inherits: true; initial-value: #2A1A14; }
+@property --hexS { syntax: '<color>'; inherits: true; initial-value: #3A1D0E; }
+
+:root {
+  --u: min(100vw / 1440, 100vh / 900);
+  --gk: 1;
+  --pdp-gk: 1;
+  --boxAr: 1.1841;
+  --bgA: #EC8961;
+  --bgB: #FBCDAA;
+  --bgDeep: #CD5C34;
+  --glow: #FFE2C8;
+  --ink: #2A1A14;
+  --sub: #5A3426;
+  --esp: #3A1D0E;
+  --gold: #F6A35C;
+  --burnt: #C2461A;
+  --tip: #FF8A3C;
+  --pale: #FCE4D4;
+  --sh: #78280E;
+  --disc: #F4E9E2;
+  --keyInk: #2A1A14;
+  --hexS: #3A1D0E;
+  --hair: color-mix(in srgb, var(--ink) 14%, transparent);
+  --hairStrong: color-mix(in srgb, var(--ink) 26%, transparent);
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  transition:
+    --bgA 1.05s cubic-bezier(.45,0,.25,1),
+    --bgB 1.05s cubic-bezier(.45,0,.25,1),
+    --bgDeep 1.05s cubic-bezier(.45,0,.25,1),
+    --glow 1.05s cubic-bezier(.45,0,.25,1),
+    --ink 1.05s cubic-bezier(.45,0,.25,1),
+    --sub 1.05s cubic-bezier(.45,0,.25,1),
+    --esp 1.05s cubic-bezier(.45,0,.25,1),
+    --gold 1.05s cubic-bezier(.45,0,.25,1),
+    --burnt 1.05s cubic-bezier(.45,0,.25,1),
+    --tip 1.05s cubic-bezier(.45,0,.25,1),
+    --pale 1.05s cubic-bezier(.45,0,.25,1),
+    --sh 1.05s cubic-bezier(.45,0,.25,1),
+    --disc 1.05s cubic-bezier(.45,0,.25,1),
+    --keyInk 1.05s cubic-bezier(.45,0,.25,1),
+    --hexS 1.05s cubic-bezier(.45,0,.25,1);
+}
+
+:root.notr {
+  transition: none;
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  :root {
+    --u: min(100vw / 430, 100svh / 860);
+  }
+}
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  body {
+    font-family: 'SG', system-ui, -apple-system, sans-serif;
+    @apply antialiased text-[var(--ink)] bg-[var(--bgA)] overflow-hidden select-none [-webkit-tap-highlight-color:transparent];
+  }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -22; }
+}
+
+@keyframes cardSheen {
+  0%, 100% { transform: translateX(-20%) rotate(18deg); }
+  50% { transform: translateX(220%) rotate(18deg); }
+}
+
+@keyframes scanSlide {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(135%); }
+}
+
+@keyframes pulseAura {
+  0%, 100% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+  :root {
+    transition: none !important;
+  }
+}
