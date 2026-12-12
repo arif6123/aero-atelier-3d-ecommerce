@@ -1,0 +1,8 @@
+{
+  "name": "Aero Atelier — Sneakers",
+  "description": "Interactive 12-colourway running sneaker hero showcase with animated colour themes, console-style UI cues, and fluid transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
