@@ -80,8 +80,42 @@ const API_ORIGIN = (
   (import.meta as any).env?.VITE_API_ORIGIN || 'http://localhost:4000'
 ).replace(/\/+$/, '');
 
+const BUNDLED_MODELS = new Set([
+  '01-polar-glide.glb',
+  '02-wave-shift.glb',
+  '03-moss-trail.glb',
+  '04-volt-surge.glb',
+  '05-dune-pacer.glb',
+  '06-aero-drift.glb',
+  '07-reef-dash.glb',
+  '08-bloom-rise.glb',
+  '09-ruby-pulse.glb',
+  '10-lilac-float.glb',
+  '11-dusk-racer.glb',
+  '12-mono-flux.glb',
+  '13-ridge-chelsea.glb',
+  '14-velvet-penny.glb',
+  '15-dune-sculpt.glb',
+  '16-nocturne-derby.glb',
+]);
+
+const BUNDLED_IMAGES = new Set([
+  'boot-chelsea.png',
+  'loafer-penny.png',
+  'sandal-mule.png',
+  'formal-derby.png',
+]);
+
 export const resolveAssetUrl = (url?: string | null) => {
   if (!url) return '';
+  if (url.startsWith('/uploads/models/')) {
+    const file = url.slice('/uploads/models/'.length);
+    if (BUNDLED_MODELS.has(file)) return `/src/assets/models/${file}`;
+  }
+  if (url.startsWith('/uploads/images/')) {
+    const file = url.slice('/uploads/images/'.length);
+    if (BUNDLED_IMAGES.has(file)) return `/src/assets/images/${file}`;
+  }
   if (url.startsWith('/uploads/')) return `${API_ORIGIN}${url}`;
   return url;
 };

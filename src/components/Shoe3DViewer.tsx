@@ -140,8 +140,8 @@ export function Shoe3DViewer({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.34;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
@@ -151,22 +151,22 @@ export function Shoe3DViewer({
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe8e2da, 0.9);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xf2eee9, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
     keyLight.position.set(3, 4.5, 5);
     scene.add(keyLight);
 
-    const frontFill = new THREE.DirectionalLight(0xf8faff, 1.25);
+    const frontFill = new THREE.DirectionalLight(0xffffff, 1.15);
     frontFill.position.set(-1.5, 1.2, 6);
     scene.add(frontFill);
 
-    const rimLight = new THREE.DirectionalLight(targetRimColorRef.current.clone(), 1.55);
+    const rimLight = new THREE.DirectionalLight(targetRimColorRef.current.clone(), 0.95);
     rimLight.position.set(-4, 2.2, -3);
     scene.add(rimLight);
 
-    const underLight = new THREE.DirectionalLight(targetUnderColorRef.current.clone(), 0.95);
+    const underLight = new THREE.DirectionalLight(targetUnderColorRef.current.clone(), 0.45);
     underLight.position.set(0, -4, 2.5);
     scene.add(underLight);
 

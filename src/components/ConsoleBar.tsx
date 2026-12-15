@@ -113,6 +113,14 @@ export function ConsoleBar({
             >
               3D Studio
             </button>
+            <button
+              type="button"
+              aria-current={view === 'admin' ? 'page' : undefined}
+              onClick={() => onSelectView('admin')}
+              className={navBtnCls(view === 'admin')}
+            >
+              Admin
+            </button>
           </nav>
 
           {/* Right Capsule: Heart | Bag · count */}
@@ -178,6 +186,14 @@ export function ConsoleBar({
             className={navBtnCls(view === 'archive' || view === 'pdp')}
           >
             Collection
+          </button>
+          <button
+            type="button"
+            aria-current={view === 'admin' ? 'page' : undefined}
+            onClick={() => onSelectView('admin')}
+            className={navBtnCls(view === 'admin')}
+          >
+            Admin
           </button>
         </nav>
 

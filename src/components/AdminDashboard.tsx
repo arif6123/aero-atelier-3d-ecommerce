@@ -74,8 +74,8 @@ export function AdminDashboard({
 }: AdminDashboardProps) {
   const [admin, setAdmin] = useState<AdminProfile | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@aeroatelier.com');
+  const [password, setPassword] = useState('AeroAdmin2026!');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginLoading, setLoginLoading] = useState(false);
 

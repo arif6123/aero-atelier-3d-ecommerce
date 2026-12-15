@@ -5,5 +5,7 @@ coverage/
 .DS_Store
 *.log
 *.mp4
-.env*
 !.env.example
+
+.vercel
+config.bat
